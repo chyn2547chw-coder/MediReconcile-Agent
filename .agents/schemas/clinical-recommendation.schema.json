@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Clinical Recommendations and Monitoring Plan",
+  "description": "Structured, evidence-informed recommendations derived from clinical risk assessment for pharmacist or physician review. Recommendations are proposals and do not authorize medication changes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recommendation_set_id",
+    "patient_id",
+    "assessment_date",
+    "recommendations",
+    "overall_status"
+  ],
+  "properties": {
+    "recommendation_set_id": {
+      "type": "string",
+      "description": "Unique identifier for this recommendation set."
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "encounter_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "clinical_assessment_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "References clinical-assessment.schema.json root assessment_id."
+    },
+    "discrepancy_assessment_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "References discrepancy.schema.json root assessment_id."
+    },
+    "drug_interaction_assessment_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "References drug-interaction.schema.json root assessment_id."
+    },
+    "assessment_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prepared_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/recommendation"
+      }
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "partially_completed",
+        "needs_review",
+        "not_performed",
+        "failed"
+      ]
+    },
+    "summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "requires_pharmacist_review": {
+      "type": "boolean",
+      "default": true
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "medication_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "medication_name"
+      ],
+      "properties": {
+        "medication_name": {
+          "type": "string"
+        },
+        "generic_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "medication_record_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "References medication_records[].record_id in medication-data.schema.json, when the recommendation is linked to an extracted record."
+        },
+        "reconciled_record_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "References reconciled_medications[].reconciled_record_id in reconciliation.schema.json, when linked to a reconciled medication."
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_name",
+        "evidence_description"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "source_name": {
+          "type": "string"
+        },
+        "source_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "clinical_guideline",
+            "official_product_label",
+            "drug_information_database",
+            "peer_reviewed_literature",
+            "patient_source_document",
+            "other",
+            null
+          ]
+        },
+        "publication_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1900
+        },
+        "section_or_page": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "accessed_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "evidence_description": {
+          "type": "string"
+        }
+      }
+    },
+    "monitoring_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parameter",
+        "purpose"
+      ],
+      "properties": {
+        "parameter": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "timing_or_frequency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Specify only when supported by a reliable reference or established care plan; otherwise leave null and explain the need for assessment."
+        },
+        "responsible_professional": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_or_action_threshold": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Include only when supported by the relevant clinical reference or treatment plan."
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recommendation_id",
+        "clinical_problem",
+        "recommended_intervention",
+        "priority",
+        "recommendation_status",
+        "clinical_rationale"
+      ],
+      "properties": {
+        "recommendation_id": {
+          "type": "string"
+        },
+        "clinical_problem": {
+          "type": "string"
+        },
+        "medications_involved": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/medication_reference"
+          },
+          "default": []
+        },
+        "related_discrepancy_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "References discrepancies[].discrepancy_id in discrepancy.schema.json."
+        },
+        "related_interaction_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "References interactions[].interaction_id in drug-interaction.schema.json."
+        },
+        "related_clinical_risk_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "References medication_related_risks[].risk_id in clinical-assessment.schema.json."
+        },
+        "problem_status": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "suspected",
+            "requires_verification",
+            "unresolved"
+          ]
+        },
+        "potential_consequences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "recommended_intervention": {
+          "type": "string",
+          "description": "Proposed action for qualified professional consideration; not an autonomous medication order."
+        },
+        "intervention_category": {
+          "type": "string",
+          "enum": [
+            "medication_verification",
+            "medication_review",
+            "interaction_management",
+            "discrepancy_management",
+            "patient_counseling",
+            "monitoring",
+            "referral_or_escalation",
+            "other"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "urgent",
+            "timely",
+            "routine",
+            "undetermined"
+          ]
+        },
+        "clinical_rationale": {
+          "type": "string"
+        },
+        "monitoring_plan": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/monitoring_item"
+          },
+          "default": []
+        },
+        "patient_counseling": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "supporting_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "default": []
+        },
+        "verification_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "responsible_healthcare_professional": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recommendation_status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "requires_review",
+            "approved",
+            "rejected",
+            "implemented",
+            "deferred",
+            "unable_to_determine"
+          ],
+          "description": "Use approved or implemented only when explicitly documented by an authorized healthcare professional."
+        },
+        "requires_professional_approval": {
+          "type": "boolean",
+          "default": true
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
