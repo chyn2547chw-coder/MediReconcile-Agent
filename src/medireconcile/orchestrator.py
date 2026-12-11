@@ -158,6 +158,14 @@ def run_pipeline(
         from .medication_standardization import medication_standardization_handler
 
         configured_handlers["stage_03"] = medication_standardization_handler
+    if "stage_04" not in configured_handlers:
+        from .medication_reconciliation import medication_reconciliation_handler
+
+        configured_handlers["stage_04"] = medication_reconciliation_handler
+    if "stage_03" not in configured_handlers:
+        from .medication_standardization import medication_standardization_handler
+
+        configured_handlers["stage_03"] = medication_standardization_handler
     context: dict[str, Any] = {"input": dict(initial_input), "outputs": {}}
     records: list[StageRecord] = []
     pipeline_status = PASS
