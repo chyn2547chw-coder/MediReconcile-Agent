@@ -231,3 +231,23 @@ The structured output must be forwarded to the Output Verification Skill (Skill 
 
 10. Handoff Integrity:
    - The output must be structured and sufficiently complete for review by the Output Verification Skill (Skill 9).
+
+
+## 9. Implementation Handoff and Operational Limits
+
+The Stage 8 implementation consumes these validated upstream outputs:
+- Stage 4 `reconciliation`
+- Stage 5 `discrepancy_assessment`
+- Stage 6 `drug_interaction_assessment`
+- Stage 7 `clinical_assessment`
+
+The deterministic implementation creates traceable draft recommendations:
+- Medication discrepancies produce verification and prescriber-clarification recommendations; a difference between records is not automatically classified as an unintentional error.
+- Interaction findings that are not verified remain `requires_verification`; the system does not invent severity or recommend stopping/changing a medication based only on an interaction candidate.
+- Explicit Stage 7 risk assessments can be carried into a recommendation, but an `unassessable` risk is routed for further professional assessment.
+- Recommendations link to source discrepancy, interaction, and clinical-risk identifiers where available.
+- Complete evidence records may be supplied through the initial input field `clinical_evidence_records`; only supplied records are attached. The system does not fabricate references or retrieve external references unless a connector is configured.
+- Monitoring parameters may be carried forward from upstream assessments. Monitoring timing and thresholds remain unspecified unless supported by supplied evidence or a documented care plan.
+- All recommendations are marked `requires_review` and require professional approval. No medication orders are created, changed, or discontinued.
+
+The Stage 8 handler expects the Stage 4-7 output keys listed above and accepts optional `recommendation_set_id` and `clinical_evidence_records` in the initial input.
