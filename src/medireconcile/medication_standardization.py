@@ -74,6 +74,8 @@ _UNIT_ALIASES = {
     "i.u.": "international unit",
     "units": "unit",
     "unit(s)": "unit",
+    "tab": "tablet",
+    "tabs": "tablet",
 }
 
 
