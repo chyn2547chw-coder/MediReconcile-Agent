@@ -231,3 +231,18 @@ Before completing the assessment:
 ## 8. Next Workflow
 
 Forward the prioritized clinical risks, identified medication-related problems, and supporting evidence to the Clinical Recommendation Writing Skill for preparation of clinical recommendations and monitoring plans.
+
+
+## 9. Implementation Handoff and Operational Limits
+
+The Stage 7 implementation consumes the Stage 4 `reconciliation`, Stage 5 `discrepancy_assessment`, and Stage 6 `drug_interaction_assessment` outputs. It retains upstream findings, their identifiers, and available evidence references.
+
+The deterministic implementation does not independently diagnose a patient or assign a clinical severity merely because a discrepancy or interaction exists:
+- Upstream discrepancies and interactions are represented as clinical findings with `unassessable` significance until a patient-specific assessment is supplied.
+- Overall risk severity is derived only from explicitly supplied `clinical_risk_candidates`, each of which must include a supported risk type, description, severity, and clinical rationale for any graded severity.
+- The stage does not calculate numeric risk scores or infer laboratory values, diagnoses, allergy status, or medication indications.
+- Patient context is accepted through the initial `patient_context` object and only schema-supported fields are retained.
+- Missing clinical data and unverified upstream findings are listed in `missing_information`.
+- All outputs require pharmacist review. The agent does not prescribe, discontinue, or modify medication orders.
+
+A qualified pharmacist or prescriber must verify the full patient record, clinical trends, evidence, and urgency before acting on the assessment.
