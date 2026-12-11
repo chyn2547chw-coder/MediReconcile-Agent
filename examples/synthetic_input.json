@@ -1,0 +1,103 @@
+{
+  "run_id": "demo-metformin-synthetic-001",
+  "report_id": "demo-report-synthetic-001",
+  "patient_id": "SYNTHETIC-PATIENT-001",
+  "encounter_id": "SYNTHETIC-ENCOUNTER-001",
+  "document_inventory_id": "SYNTHETIC-INVENTORY-001",
+  "patient_data": {
+    "age": 55,
+    "sex": "unknown",
+    "weight_kg": null,
+    "allergies": [],
+    "medical_conditions": [
+      "Synthetic example condition; not a clinical assertion"
+    ]
+  },
+  "encounter_data": {
+    "encounter_type": "outpatient",
+    "clinical_context": "Fictional data for software demonstration only. Do not use for patient care."
+  },
+  "documents": [
+    {
+      "document_id": "SYNTHETIC-DOC-001",
+      "source_id": "SYNTHETIC-SOURCE-001",
+      "document_name": "synthetic_pre_admission_medication_list.json",
+      "document_type": "medication_history",
+      "information_source": "synthetic_demo",
+      "treatment_period": "pre_admission",
+      "readability_status": "readable",
+      "completeness_status": "complete",
+      "page_count": 1,
+      "pages_received": [
+        1
+      ]
+    },
+    {
+      "document_id": "SYNTHETIC-DOC-002",
+      "source_id": "SYNTHETIC-SOURCE-002",
+      "document_name": "synthetic_discharge_medication_list.json",
+      "document_type": "discharge_summary",
+      "information_source": "synthetic_demo",
+      "treatment_period": "at_discharge",
+      "readability_status": "readable",
+      "completeness_status": "complete",
+      "page_count": 1,
+      "pages_received": [
+        1
+      ]
+    }
+  ],
+  "medication_candidates": [
+    {
+      "record_id": "SYNTHETIC-MED-001",
+      "medication": {
+        "medication_name": "Metformin",
+        "generic_name": "metformin",
+        "strength": "500 mg",
+        "dosage_form": "tablet",
+        "dose": 1,
+        "dose_unit": "tablet",
+        "route": "PO",
+        "frequency": "OD",
+        "indication": "Not supplied; synthetic example"
+      },
+      "source": {
+        "source_id": "SYNTHETIC-SOURCE-001",
+        "source_type": "medication_history",
+        "document_name": "synthetic_pre_admission_medication_list.json",
+        "page_number": 1
+      }
+    },
+    {
+      "record_id": "SYNTHETIC-MED-002",
+      "medication": {
+        "medication_name": "Metformin",
+        "generic_name": "metformin",
+        "strength": "500 mg",
+        "dosage_form": "tablet",
+        "dose": 1,
+        "dose_unit": "tablet",
+        "route": "oral",
+        "frequency": "BID",
+        "indication": "Not supplied; synthetic example"
+      },
+      "source": {
+        "source_id": "SYNTHETIC-SOURCE-002",
+        "source_type": "discharge_medication",
+        "document_name": "synthetic_discharge_medication_list.json",
+        "page_number": 1
+      }
+    }
+  ],
+  "care_stage_by_source_id": {
+    "SYNTHETIC-SOURCE-001": "pre_admission",
+    "SYNTHETIC-SOURCE-002": "discharge"
+  },
+  "patient_context": {
+    "age_years": 55,
+    "allergies": [],
+    "medical_conditions": [
+      "Synthetic example condition; not a clinical assertion"
+    ]
+  }
+}
