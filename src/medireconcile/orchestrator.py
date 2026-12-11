@@ -99,8 +99,8 @@ STAGES: tuple[Stage, ...] = (
     Stage("stage_06", "Drug Interaction Assessment", ".agents/skills/drug-interaction-assessment/SKILL.md", "drug_interaction_assessment", "drug-interaction.schema.json"),
     Stage("stage_07", "Clinical Risk Assessment", ".agents/skills/clinical-risk-assessment/SKILL.md", "clinical_assessment", "clinical-assessment.schema.json"),
     Stage("stage_08", "Clinical Recommendation Writing", ".agents/skills/clinical-recommendation-writing/SKILL.md", "clinical_recommendations", "clinical-recommendation.schema.json"),
-    Stage("stage_09", "Output Verification", ".agents/skills/output-verification/SKILL.md", "verification_report"),
-    Stage("stage_10", "Medication Reconciliation Reporting", ".agents/skills/medication-reconciliation-reporting/SKILL.md", "final_report"),
+    Stage("stage_09", "Output Verification", ".agents/skills/output-verification/SKILL.md", "verification_report", "output-verification.schema.json"),
+    Stage("stage_10", "Medication Reconciliation Reporting", ".agents/skills/medication-reconciliation-reporting/SKILL.md", "final_report", "final-report.schema.json"),
 )
 
 StageHandler = Callable[[Mapping[str, Any]], StageOutput]
@@ -178,11 +178,15 @@ def run_pipeline(
         from .clinical_recommendation_writing import clinical_recommendation_handler
 
         configured_handlers["stage_08"] = clinical_recommendation_handler
-    if "stage_03" not in configured_handlers:
-        from .medication_standardization import medication_standardization_handler
+    if "stage_09" not in configured_handlers:
+        from .output_verification import output_verification_handler
 
-        configured_handlers["stage_03"] = medication_standardization_handler
-    context: dict[str, Any] = {"input": dict(initial_input), "outputs": {}}
+        configured_handlers["stage_09"] = output_verification_handler
+    if "stage_10" not in configured_handlers:
+        from .medication_reconciliation_reporting import medication_reconciliation_reporting_handler
+
+        configured_handlers["stage_10"] = medication_reconciliation_reporting_handler
+    context: dict[str, Any] = {"input": dict(initial_input), "outputs": {}, "stage_statuses": {}}
     records: list[StageRecord] = []
     pipeline_status = PASS
 
@@ -226,6 +230,7 @@ def run_pipeline(
                     break
 
             context["outputs"][stage.output_key] = result.payload
+            context["stage_statuses"][stage.stage_id] = result.status
             records.append(
                 StageRecord(
                     stage_id=stage.stage_id,
