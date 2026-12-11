@@ -31,7 +31,7 @@ class OrchestratorTests(unittest.TestCase):
     def test_missing_handler_blocks_pipeline_without_fabricating_output(self):
         result = run_pipeline({"documents": []}, {}, run_id="test-no-handlers")
 
-        self.assertEqual(result.status, BLOCKED)
+        self.assertEqual(result.status, FAIL)
         self.assertEqual(result.stages[0].status, NEEDS_REVIEW)
         self.assertEqual(result.stages[1].status, FAIL)
         self.assertTrue(all(stage.status == NOT_RUN for stage in result.stages[2:]))
