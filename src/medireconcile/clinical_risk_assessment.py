@@ -33,6 +33,12 @@ def _patient_context(source: Mapping[str, Any]) -> dict[str, Any]:
         result.pop("allergies")
     if "medical_conditions" in result and not isinstance(result["medical_conditions"], list):
         result.pop("medical_conditions")
+    renal = result.get("renal_function")
+    if isinstance(renal, Mapping):
+        result["renal_function"] = {key: renal[key] for key in ("scr_mg_dl", "egfr_ml_min_1_73m2", "assessment_date") if key in renal}
+    hepatic = result.get("hepatic_function")
+    if isinstance(hepatic, Mapping):
+        result["hepatic_function"] = {key: hepatic[key] for key in ("clinical_status", "relevant_lab_results") if key in hepatic}
     return result
 
 
