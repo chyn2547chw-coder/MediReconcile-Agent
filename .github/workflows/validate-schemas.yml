@@ -6,6 +6,8 @@ on:
     paths:
       - ".agents/schemas/**"
       - "scripts/validate_schemas.py"
+      - "scripts/test_pipeline_payloads.py"
+      - "tests/**"
       - ".github/workflows/validate-schemas.yml"
   pull_request:
     paths:
