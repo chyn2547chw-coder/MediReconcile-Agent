@@ -250,16 +250,6 @@ def generate_clinical_recommendations(
         if severity == "unassessable":
             missing.append(f"Clinical risk {risk.get('risk_id', 'without ID')} is unassessable; further patient-specific assessment is required.")
 
-    for finding in clinical_assessment["clinical_findings"]:
-        if not isinstance(finding, Mapping):
-            continue
-        if finding.get("finding_type") in {"drug_interaction"}:
-            continue
-        if any(finding.get("finding_id") in risk.get("risk_id", "") for risk in []):
-            continue
-        # Upstream findings already represented by discrepancy/interaction/risk records
-        # are not independently converted into duplicate treatment recommendations.
-
     if not recommendations:
         missing.append("No actionable discrepancy, interaction, or medication-related risk was provided.")
     if not evidence_by_id:
