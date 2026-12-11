@@ -64,6 +64,7 @@ def assess_drug_interactions(
             "version_or_access_date": None,
             "notes": "No interaction database connector is configured in this implementation.",
         })
+    resource_accessed = any(x.get("access_status") == "accessed" for x in resources)
     if not candidates:
         missing.append("No interaction database result or verified interaction candidates were supplied.")
         missing.append("Current medication status must be confirmed before a complete interaction screen.")
@@ -96,7 +97,7 @@ def assess_drug_interactions(
         requested_status = candidate.get("assessment_status", "needs_review")
         if requested_status not in {"identified", "verified", "needs_review", "not_verified", "unable_to_assess"}:
             requested_status = "needs_review"
-        verified = requested_status == "verified" and has_evidence
+        verified = requested_status == "verified" and has_evidence and resource_accessed
         interactions.append({
             "interaction_id": str(candidate.get("interaction_id") or f"interaction-{index:04d}"),
             "interaction_type": candidate.get("interaction_type", "drug_drug"),
