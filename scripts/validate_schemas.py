@@ -39,16 +39,34 @@ def load_schemas() -> dict[str, dict]:
     return schemas
 
 
-def require_path(schema: dict, path: tuple[str, ...], label: str) -> None:
-    node = schema
+def resolve_local_ref(node: dict, root: dict) -> dict:
+    """Resolve local JSON Pointer references used by these schemas."""
+    while isinstance(node, dict) and "$ref" in node:
+        ref = node["$ref"]
+        if not ref.startswith("#/"):
+            raise AssertionError(f"Unsupported non-local schema reference: {ref}")
+        target = root
+        for part in ref[2:].split("/"):
+            part = part.replace("~1", "/").replace("~0", "~")
+            target = target[part]
+        node = target
+    return node
+
+
+def get_schema_path(root: dict, path: tuple[str, ...]) -> dict:
+    """Follow schema keywords and transparently resolve local $ref values."""
+    node = root
     for key in path:
-        if key == "items":
+        node = resolve_local_ref(node, root)
+        if key in ("properties", "$defs"):
+            node = node.get(key, {})
+        elif key == "items":
             node = node.get("items", {})
         else:
-            node = node.get("properties", {}).get(key, {})
+            node = node.get(key, {})
         if not node:
-            raise AssertionError(f"Missing handoff field: {label}")
-    print(f"PASS handoff field: {label}")
+            return {}
+    return resolve_local_ref(node, root)
 
 
 def validate_handoffs(s: dict[str, dict]) -> None:
@@ -78,18 +96,9 @@ def validate_handoffs(s: dict[str, dict]) -> None:
     ]
 
     for schema, path, label in checks:
-        node = schema
-        for key in path:
-            if key == "properties" or key == "$defs":
-                node = node.get(key, {})
-            elif key == "items":
-                node = node.get("items", {})
-            else:
-                node = node.get(key, {})
-            if not node:
-                raise AssertionError(f"Missing handoff field: {label}")
+        if not get_schema_path(schema, path):
+            raise AssertionError(f"Missing handoff field: {label}")
         print(f"PASS handoff field: {label}")
-
 
 def main() -> int:
     try:
