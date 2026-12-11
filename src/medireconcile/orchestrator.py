@@ -91,7 +91,7 @@ class PipelineResult:
 
 
 STAGES: tuple[Stage, ...] = (
-    Stage("stage_01", "Document Processing", ".agents/skills/document-processing/SKILL.md", "document_inventory"),
+    Stage("stage_01", "Document Processing", ".agents/skills/document-processing/SKILL.md", "document_inventory", "document-inventory.schema.json"),
     Stage("stage_02", "Medication Data Extraction", ".agents/skills/medication-data-extraction/SKILL.md", "medication_data", "medication-data.schema.json"),
     Stage("stage_03", "Medication Data Standardization", ".agents/skills/medication-data-standardization/SKILL.md", "standardized_medication_data", "medication-data.schema.json"),
     Stage("stage_04", "Medication Reconciliation", ".agents/skills/medication-reconciliation/SKILL.md", "reconciliation", "reconciliation.schema.json"),
@@ -131,7 +131,7 @@ def _validate_payload(payload: Any, schema_file: str) -> list[str]:
 
 def run_pipeline(
     initial_input: Mapping[str, Any],
-    handlers: Mapping[str, StageHandler],
+    handlers: Mapping[str, StageHandler] | None = None,
     *,
     run_id: str,
 ) -> PipelineResult:
@@ -145,12 +145,17 @@ def run_pipeline(
     documents or perform unapproved medication changes.
     """
     started_at = _utc_now()
+    configured_handlers: dict[str, StageHandler] = dict(handlers or {})
+    if "stage_01" not in configured_handlers:
+        from .document_processing import document_processing_handler
+
+        configured_handlers["stage_01"] = document_processing_handler
     context: dict[str, Any] = {"input": dict(initial_input), "outputs": {}}
     records: list[StageRecord] = []
     pipeline_status = PASS
 
     for stage in STAGES:
-        handler = handlers.get(stage.stage_id)
+        handler = configured_handlers.get(stage.stage_id)
         if handler is None:
             records.append(
                 StageRecord(
