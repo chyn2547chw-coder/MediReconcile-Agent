@@ -109,7 +109,7 @@ class OrchestratorTests(unittest.TestCase):
         self.assertEqual(len(result.stages), 10)
         self.assertEqual([stage.stage_id for stage in result.stages],
                          [f"stage_{index:02d}" for index in range(1, 11)])
-        self.assertTrue(all(stage.status not in {FAIL, BLOCKED, NOT_RUN} for stage in result.stages))
+        self.assertTrue(all(stage.status not in {FAIL, BLOCKED, NOT_RUN} for stage in result.stages), msg=str([(stage.stage_id, stage.status, stage.errors, stage.notes) for stage in result.stages]))
         self.assertIn("verification_report", result.outputs)
         self.assertIn("final_report", result.outputs)
         report = result.outputs["final_report"]
