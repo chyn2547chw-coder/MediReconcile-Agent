@@ -41,7 +41,7 @@
       "items": {
         "$ref": "#/$defs/source_record"
       },
-      "minItems": 1
+      "minItems": 0
     },
     "reconciled_medications": {
       "type": "array",
