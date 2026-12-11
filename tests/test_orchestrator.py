@@ -33,7 +33,7 @@ class OrchestratorTests(unittest.TestCase):
 
         self.assertEqual(result.status, BLOCKED)
         self.assertEqual(result.stages[0].status, NEEDS_REVIEW)
-        self.assertEqual(result.stages[1].status, BLOCKED)
+        self.assertEqual(result.stages[1].status, FAIL)
         self.assertTrue(all(stage.status == NOT_RUN for stage in result.stages[2:]))
         self.assertIn("document_inventory", result.outputs)
 
@@ -48,7 +48,7 @@ class OrchestratorTests(unittest.TestCase):
 
         self.assertEqual(result.status, BLOCKED)
         self.assertEqual(result.stages[0].status, NEEDS_REVIEW)
-        self.assertEqual(result.stages[1].status, BLOCKED)
+        self.assertEqual(result.stages[1].status, FAIL)
         self.assertEqual(result.stages[2].status, NOT_RUN)
         self.assertIn("document_inventory", result.outputs)
 
