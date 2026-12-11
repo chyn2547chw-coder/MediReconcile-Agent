@@ -19,6 +19,7 @@ EXPECTED_FILES = {
     "clinical-assessment.schema.json",
     "drug-interaction.schema.json",
     "clinical-recommendation.schema.json",
+    "document-inventory.schema.json",
 }
 
 
@@ -76,8 +77,14 @@ def validate_handoffs(s: dict[str, dict]) -> None:
     clinical = s["clinical-assessment.schema.json"]
     interaction = s["drug-interaction.schema.json"]
     recommendation = s["clinical-recommendation.schema.json"]
+    document_inventory = s["document-inventory.schema.json"]
 
     checks = [
+        (document_inventory, ("properties", "documents", "items", "properties", "document_id"), "document-inventory.documents[].document_id"),
+        (document_inventory, ("properties", "documents", "items", "properties", "document_type"), "document-inventory.documents[].document_type"),
+        (document_inventory, ("properties", "documents", "items", "properties", "treatment_period"), "document-inventory.documents[].treatment_period"),
+        (document_inventory, ("properties", "documents", "items", "properties", "readability_status"), "document-inventory.documents[].readability_status"),
+        (document_inventory, ("properties", "documents", "items", "properties", "completeness_status"), "document-inventory.documents[].completeness_status"),
         (medication, ("properties", "patient", "properties", "patient_id"), "medication-data.patient.patient_id"),
         (medication, ("properties", "encounter", "properties", "encounter_id"), "medication-data.encounter.encounter_id"),
         (medication, ("properties", "medication_records", "items", "properties", "record_id"), "medication-data.medication_records[].record_id"),
