@@ -1,0 +1,299 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Clinical Assessment",
+  "description": "Schema for documenting patient-specific clinical assessments and medication-related risks during medication reconciliation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assessment_id",
+    "patient_id",
+    "assessment_date",
+    "clinical_findings",
+    "overall_risk_level",
+    "assessment_status"
+  ],
+  "properties": {
+    "assessment_id": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "encounter_id": {
+      "type": ["string", "null"]
+    },
+    "discrepancy_assessment_id": {
+      "type": ["string", "null"]
+    },
+    "assessment_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assessed_by": {
+      "type": ["string", "null"]
+    },
+    "patient_context": {
+      "$ref": "#/$defs/patient_context"
+    },
+    "clinical_findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/clinical_finding"
+      }
+    },
+    "medication_related_risks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/medication_risk"
+      },
+      "default": []
+    },
+    "overall_risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "moderate",
+        "high",
+        "critical",
+        "undetermined"
+      ]
+    },
+    "risk_rationale": {
+      "type": ["string", "null"]
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "assessment_status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "partially_completed",
+        "needs_review",
+        "unable_to_assess"
+      ]
+    },
+    "requires_pharmacist_review": {
+      "type": "boolean",
+      "default": true
+    },
+    "clinical_notes": {
+      "type": ["string", "null"]
+    }
+  },
+  "$defs": {
+    "patient_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "age_years": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "weight_kg": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "height_cm": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "allergies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "medical_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "renal_function": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "scr_mg_dl": {
+              "type": ["number", "null"],
+              "exclusiveMinimum": 0
+            },
+            "egfr_ml_min_1_73m2": {
+              "type": ["number", "null"],
+              "minimum": 0
+            },
+            "assessment_date": {
+              "type": ["string", "null"],
+              "format": "date"
+            }
+          }
+        },
+        "hepatic_function": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "clinical_status": {
+              "type": ["string", "null"]
+            },
+            "relevant_lab_results": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            }
+          }
+        },
+        "pregnancy_status": {
+          "type": ["string", "null"],
+          "enum": [
+            "pregnant",
+            "not_pregnant",
+            "unknown",
+            null
+          ]
+        }
+      }
+    },
+    "clinical_finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_id",
+        "finding_type",
+        "description",
+        "clinical_significance"
+      ],
+      "properties": {
+        "finding_id": {
+          "type": "string"
+        },
+        "finding_type": {
+          "type": "string",
+          "enum": [
+            "abnormal_laboratory_result",
+            "contraindication",
+            "precaution",
+            "dose_adjustment_concern",
+            "adverse_drug_reaction",
+            "drug_interaction",
+            "therapeutic_duplication",
+            "untreated_indication",
+            "treatment_failure",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "clinical_significance": {
+          "type": "string",
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "critical",
+            "undetermined"
+          ]
+        },
+        "related_medication_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "related_discrepancy_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "medication_risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk_id",
+        "risk_type",
+        "description",
+        "severity"
+      ],
+      "properties": {
+        "risk_id": {
+          "type": "string"
+        },
+        "risk_type": {
+          "type": "string",
+          "enum": [
+            "bleeding",
+            "hypoglycemia",
+            "hyperglycemia",
+            "nephrotoxicity",
+            "hepatotoxicity",
+            "cardiovascular_event",
+            "infection",
+            "sedation",
+            "fall",
+            "electrolyte_disturbance",
+            "treatment_failure",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "critical",
+            "undetermined"
+          ]
+        },
+        "related_medication_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "related_discrepancy_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "monitoring_parameters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "clinical_rationale": {
+          "type": ["string", "null"]
+        }
+      }
+    }
+  }
+}
