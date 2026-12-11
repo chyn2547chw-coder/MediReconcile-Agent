@@ -324,3 +324,131 @@ The Agent is considered to have completed its task when:
 - A complete, traceable, and structured Medication Reconciliation Report has been produced.
 
 **Final Principle:** Patient safety, data accuracy, evidence-based practice, transparency, and professional pharmacist oversight must remain the highest priorities throughout the entire workflow.
+
+## 10. Skill Directory and Invocation Rules
+
+All skills are located in the following directory:
+
+`.agents/skills/`
+
+The Agent must use the following skill files:
+
+| No. | Skill Name | Skill File Path |
+|---|---|---|
+| 1 | Document Processing | `.agents/skills/document-processing/SKILL.md` |
+| 2 | Medication Data Extraction | `.agents/skills/medication-data-extraction/SKILL.md` |
+| 3 | Medication Data Standardization | `.agents/skills/medication-data-standardization/SKILL.md` |
+| 4 | Medication Reconciliation | `.agents/skills/medication-reconciliation/SKILL.md` |
+| 5 | Discrepancy Assessment | `.agents/skills/discrepancy-assessment/SKILL.md` |
+| 6 | Drug Interaction Assessment | `.agents/skills/drug-interaction-assessment/SKILL.md` |
+| 7 | Clinical Risk Assessment | `.agents/skills/clinical-risk-assessment/SKILL.md` |
+| 8 | Clinical Recommendation Writing | `.agents/skills/clinical-recommendation-writing/SKILL.md` |
+| 9 | Output Verification | `.agents/skills/output-verification/SKILL.md` |
+| 10 | Medication Reconciliation Reporting | `.agents/skills/medication-reconciliation-reporting/SKILL.md` |
+
+Skill invocation rules:
+
+1. Read the relevant SKILL.md before performing its corresponding task.
+2. Follow the instructions and output requirements defined in that skill.
+3. Use the output of the previous stage as the input of the next stage.
+4. Preserve the original source information throughout the workflow.
+5. Do not assume that a skill has been executed simply because its file exists.
+6. If a skill file is missing or unreadable, report the issue and do not claim successful execution.
+7. Do not skip required stages without documenting the reason.
+
+## 11. Inter-Skill Data Handoff
+
+The Agent must maintain structured data when transferring information between skills.
+
+Each workflow stage should provide:
+
+- Stage Name
+- Input Data
+- Processed Results
+- Source References
+- Verification Status
+- Missing Information
+- Unresolved Issues
+
+Data handoff requirements:
+
+1. Preserve original medication information.
+2. Maintain standardized medication information separately from original extracted values.
+3. Preserve source document references and relevant dates.
+4. Do not silently overwrite conflicting information.
+5. Distinguish missing information from confirmed negative findings.
+6. Identify uncertain medication records.
+7. Transfer unresolved issues to subsequent stages.
+8. Maintain traceability between findings and their supporting sources.
+
+The detailed medication data structure will be defined in the project's JSON Schema.
+
+## 12. Verification Status and Error Handling
+
+The Agent must assign an appropriate verification status to each relevant output.
+
+### PASS
+
+The output has passed the defined automated checks.
+
+Proceed to the next stage while maintaining appropriate professional oversight.
+
+### NEEDS REVIEW
+
+The output contains incomplete, uncertain, conflicting, or clinically significant information requiring additional review.
+
+The Agent must:
+
+- Identify the unresolved issue.
+- Preserve the original information.
+- Explain why additional review is required.
+- Identify the appropriate professional review requirement.
+
+### FAIL
+
+The output contains material errors or inconsistencies that prevent reliable use.
+
+The Agent must:
+
+- Identify the error.
+- Return affected information to the relevant stage.
+- Request correction and re-verification.
+- Prevent affected information from being represented as verified.
+
+A PASS status does not guarantee complete clinical accuracy or replace pharmacist or physician review.
+
+## 13. Tool Availability and Execution Requirements
+
+The Agent may use external tools only when they are available and properly configured.
+
+Potential integrations include:
+
+1. Document Processing and OCR.
+2. Large Language Model API.
+3. Drug Name and Medication Database.
+4. Drug Interaction Database.
+5. Clinical Guideline Retrieval.
+6. Evidence Verification.
+7. Structured Data Validation.
+8. PDF and DOCX Report Generation.
+
+Tool execution requirements:
+
+- Verify tool availability before execution.
+- Use the correct tool for the intended task.
+- Validate the returned results.
+- Preserve relevant references and source information.
+- Handle unavailable services and execution failures transparently.
+- Never fabricate tool outputs.
+- Never claim that an external service has been connected or executed unless this has been confirmed.
+
+The skills define the required processing logic, while external tools provide the technical capabilities needed to execute specific operations.
+
+All external integrations must be implemented and tested before being considered operational.
+
+**Final Development Principle:**
+
+MediReconcile-Agent must maintain a modular workflow in which each skill has a clearly defined responsibility, structured input and output, traceable data transfer, and appropriate verification.
+
+Patient safety, clinical accuracy, transparency, and pharmacist oversight must remain the highest priorities.
+
