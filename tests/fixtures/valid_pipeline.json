@@ -1,0 +1,284 @@
+{
+  "medication_data": {
+    "schema_version": "1.0.0",
+    "patient": {
+      "patient_id": "PATIENT-TEST-001",
+      "age": 45,
+      "sex": "unknown",
+      "allergies": [],
+      "medical_conditions": []
+    },
+    "encounter": {
+      "encounter_id": "ENCOUNTER-TEST-001",
+      "encounter_type": "outpatient",
+      "clinical_context": "Synthetic test fixture only; not a real patient."
+    },
+    "medication_records": [
+      {
+        "record_id": "MED-REC-001",
+        "medication": {
+          "medication_name": "ExampleDrug A",
+          "generic_name": "example-a",
+          "strength": "10 mg",
+          "dose": 10,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "once_daily"
+        },
+        "source": {
+          "source_id": "SOURCE-001",
+          "source_type": "prescription",
+          "document_name": "synthetic-prescription.json"
+        },
+        "medication_status": "current",
+        "standardization_status": "standardized"
+      },
+      {
+        "record_id": "MED-REC-002",
+        "medication": {
+          "medication_name": "ExampleDrug B",
+          "generic_name": "example-b",
+          "strength": "5 mg",
+          "dose": 5,
+          "dose_unit": "mg",
+          "route": "oral",
+          "frequency": "once_daily"
+        },
+        "source": {
+          "source_id": "SOURCE-002",
+          "source_type": "medication_list",
+          "document_name": "synthetic-medication-list.json"
+        },
+        "medication_status": "current",
+        "standardization_status": "standardized"
+      }
+    ]
+  },
+  "reconciliation": {
+    "reconciliation_id": "RECON-TEST-001",
+    "patient_id": "PATIENT-TEST-001",
+    "encounter_id": "ENCOUNTER-TEST-001",
+    "reconciliation_date": "2026-12-11T09:00:00Z",
+    "source_records": [
+      {
+        "record_id": "MED-REC-001",
+        "source_id": "SOURCE-001",
+        "care_stage": "outpatient"
+      },
+      {
+        "record_id": "MED-REC-002",
+        "source_id": "SOURCE-002",
+        "care_stage": "outpatient"
+      }
+    ],
+    "reconciled_medications": [
+      {
+        "reconciled_record_id": "RECON-MED-001",
+        "medication_name": "ExampleDrug A",
+        "generic_name": "example-a",
+        "source_record_ids": [
+          "MED-REC-001"
+        ],
+        "reconciliation_status": "continued",
+        "discrepancy_ids": [
+          "DISC-001"
+        ],
+        "review_required": true
+      },
+      {
+        "reconciled_record_id": "RECON-MED-002",
+        "medication_name": "ExampleDrug B",
+        "generic_name": "example-b",
+        "source_record_ids": [
+          "MED-REC-002"
+        ],
+        "reconciliation_status": "continued",
+        "discrepancy_ids": [],
+        "review_required": false
+      }
+    ],
+    "overall_status": "completed",
+    "verification_status": "needs_review",
+    "summary": "Synthetic reconciliation payload for automated testing."
+  },
+  "discrepancy": {
+    "assessment_id": "DISC-ASSESS-001",
+    "patient_id": "PATIENT-TEST-001",
+    "encounter_id": "ENCOUNTER-TEST-001",
+    "reconciliation_id": "RECON-TEST-001",
+    "assessment_date": "2026-12-11T09:05:00Z",
+    "discrepancies": [
+      {
+        "discrepancy_id": "DISC-001",
+        "medication_record_id": "MED-REC-001",
+        "medication_name": "ExampleDrug A",
+        "generic_name": "example-a",
+        "discrepancy_type": "incorrect_dose",
+        "description": "Synthetic discrepancy used only to test identifier handoff.",
+        "clinical_assessment": "No real clinical conclusion; test data only.",
+        "potential_drp": [
+          "dosage_too_low"
+        ],
+        "previous_value": "5 mg",
+        "expected_value": "10 mg",
+        "actual_value": "5 mg",
+        "intentionality": "unclear",
+        "severity": "unassessable",
+        "priority": "routine",
+        "assessment_status": "under_review",
+        "monitoring_parameters": [],
+        "requires_pharmacist_review": true,
+        "supporting_evidence": [
+          {
+            "evidence_id": "EVID-001",
+            "source_id": "SOURCE-001",
+            "evidence_description": "Synthetic source reference."
+          }
+        ]
+      }
+    ],
+    "overall_assessment_status": "needs_review",
+    "summary": "Synthetic discrepancy payload; not a clinical recommendation."
+  },
+  "clinical_assessment": {
+    "assessment_id": "CLIN-ASSESS-001",
+    "patient_id": "PATIENT-TEST-001",
+    "encounter_id": "ENCOUNTER-TEST-001",
+    "discrepancy_assessment_id": "DISC-ASSESS-001",
+    "assessment_date": "2026-12-11T09:10:00Z",
+    "patient_context": {
+      "age_years": 45,
+      "allergies": [],
+      "medical_conditions": []
+    },
+    "clinical_findings": [
+      {
+        "finding_id": "FIND-001",
+        "finding_type": "other",
+        "description": "Synthetic finding for schema and reference testing only.",
+        "clinical_significance": "unassessable",
+        "related_medication_ids": [
+          "MED-REC-001"
+        ],
+        "related_discrepancy_ids": [
+          "DISC-001"
+        ]
+      }
+    ],
+    "medication_related_risks": [
+      {
+        "risk_id": "RISK-001",
+        "risk_type": "other",
+        "description": "Synthetic risk placeholder; no clinical inference.",
+        "severity": "unassessable",
+        "related_medication_ids": [
+          "MED-REC-001"
+        ],
+        "related_discrepancy_ids": [
+          "DISC-001"
+        ],
+        "monitoring_parameters": [],
+        "risk_likelihood": "unknown",
+        "priority": "routine",
+        "recommended_action": "Requires professional review."
+      }
+    ],
+    "overall_risk_level": "unassessable",
+    "risk_rationale": "Synthetic fixture only.",
+    "assessment_status": "needs_review",
+    "requires_pharmacist_review": true
+  },
+  "drug_interaction": {
+    "assessment_id": "DDI-ASSESS-001",
+    "patient_id": "PATIENT-TEST-001",
+    "encounter_id": "ENCOUNTER-TEST-001",
+    "reconciliation_id": "RECON-TEST-001",
+    "assessment_date": "2026-12-11T09:15:00Z",
+    "screening_scope": [
+      "drug_drug"
+    ],
+    "screening_resources": [
+      {
+        "resource_name": "Synthetic test resource",
+        "resource_type": "other",
+        "access_status": "not_accessed",
+        "notes": "No real interaction screening performed."
+      }
+    ],
+    "interactions": [
+      {
+        "interaction_id": "INTERACTION-001",
+        "interaction_type": "drug_drug",
+        "interacting_agents": [
+          {
+            "agent_name": "ExampleDrug A",
+            "generic_name": "example-a",
+            "agent_type": "medication",
+            "medication_record_id": "MED-REC-001",
+            "reconciled_record_id": "RECON-MED-001"
+          },
+          {
+            "agent_name": "ExampleDrug B",
+            "generic_name": "example-b",
+            "agent_type": "medication",
+            "medication_record_id": "MED-REC-002",
+            "reconciled_record_id": "RECON-MED-002"
+          }
+        ],
+        "mechanism_category": "unknown",
+        "severity": "unknown_unclassified",
+        "clinical_significance": "unknown_unclassified",
+        "assessment_status": "unable_to_assess",
+        "requires_pharmacist_review": true,
+        "notes": "Synthetic linkage test only; no interaction conclusion."
+      }
+    ],
+    "overall_assessment_status": "not_performed",
+    "missing_information": [
+      "Real drug interaction database screening is not part of this fixture."
+    ],
+    "requires_pharmacist_review": true
+  },
+  "clinical_recommendation": {
+    "recommendation_set_id": "RECOMMEND-SET-001",
+    "patient_id": "PATIENT-TEST-001",
+    "encounter_id": "ENCOUNTER-TEST-001",
+    "clinical_assessment_id": "CLIN-ASSESS-001",
+    "discrepancy_assessment_id": "DISC-ASSESS-001",
+    "drug_interaction_assessment_id": "DDI-ASSESS-001",
+    "assessment_date": "2026-12-11T09:20:00Z",
+    "recommendations": [
+      {
+        "recommendation_id": "REC-001",
+        "clinical_problem": "Synthetic test issue only.",
+        "medications_involved": [
+          {
+            "medication_name": "ExampleDrug A",
+            "generic_name": "example-a",
+            "medication_record_id": "MED-REC-001",
+            "reconciled_record_id": "RECON-MED-001"
+          }
+        ],
+        "related_discrepancy_ids": [
+          "DISC-001"
+        ],
+        "related_interaction_ids": [
+          "INTERACTION-001"
+        ],
+        "related_clinical_risk_ids": [
+          "RISK-001"
+        ],
+        "problem_status": "requires_verification",
+        "recommended_intervention": "No action; synthetic fixture only.",
+        "intervention_category": "medication_verification",
+        "priority": "routine",
+        "clinical_rationale": "Synthetic fixture only; requires no clinical interpretation.",
+        "recommendation_status": "requires_review",
+        "requires_professional_approval": true
+      }
+    ],
+    "overall_status": "needs_review",
+    "requires_pharmacist_review": true,
+    "summary": "Synthetic end-to-end handoff fixture. Not for patient care."
+  }
+}
