@@ -62,7 +62,7 @@ def main() -> int:
 
         pipeline_path = output_dir / "pipeline_result.json"
         pipeline_path.write_text(
-            json.dumps(result.to_dict(), ensure_ascii=False, indent=2, default=str) + "\\n",
+            json.dumps(result.to_dict(), ensure_ascii=False, indent=2, default=str) + "\n",
             encoding="utf-8",
         )
         print(f"Pipeline status: {result.status}")
@@ -78,7 +78,7 @@ def main() -> int:
             report_json_path = output_dir / "final_report.json"
             report_md_path = output_dir / "final_report.md"
             report_json_path.write_text(
-                json.dumps(report, ensure_ascii=False, indent=2, default=str) + "\\n",
+                json.dumps(report, ensure_ascii=False, indent=2, default=str) + "\n",
                 encoding="utf-8",
             )
             report_md_path.write_text(render_report_markdown(report), encoding="utf-8")
