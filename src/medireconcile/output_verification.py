@@ -113,10 +113,26 @@ def verify_workflow_outputs(
     check_refs(recommendations, "related_discrepancy_ids", discrepancy_ids, "recommendations")
     check_refs(recommendations, "related_interaction_ids", interaction_ids, "recommendations")
     check_refs(recommendations, "related_clinical_risk_ids", risk_ids, "recommendations")
-    check_refs(recommendations, "medications_involved", med_ids, "recommendations")
+
+    def check_medication_objects(items: Any, section: str) -> None:
+        if not isinstance(items, list):
+            return
+        for index, item in enumerate(items):
+            if not isinstance(item, Mapping):
+                continue
+            reference = item.get("reconciled_record_id")
+            if reference is not None and reference not in med_ids:
+                findings.append({"finding_id": f"broken-medication-reference-{section}-{index}",
+                                 "severity": "critical", "section": section,
+                                 "description": f"Unknown reconciled medication identifier {reference!r}.",
+                                 "required_action": "Correct the medication reference or restore the missing reconciled record."})
+
+    for index, recommendation in enumerate(recommendations if isinstance(recommendations, list) else []):
+        if isinstance(recommendation, Mapping):
+            check_medication_objects(recommendation.get("medications_involved", []), f"recommendation-{index}")
     for index, interaction in enumerate(drug_interaction_assessment.get("interactions", [])):
         if isinstance(interaction, Mapping):
-            check_refs(interaction.get("interacting_agents", []), "reconciled_record_id", med_ids, f"interaction-{index}")
+            check_medication_objects(interaction.get("interacting_agents", []), f"interaction-{index}")
     for index, risk in enumerate(risks):
         if isinstance(risk, Mapping):
             check_refs([{"related_medication_ids": risk.get("related_medication_ids", [])}],
