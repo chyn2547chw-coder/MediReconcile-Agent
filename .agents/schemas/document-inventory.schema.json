@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/chyn2547chw-coder/MediReconcile-Agent/.agents/schemas/document-inventory.schema.json",
+  "title": "Document Processing Inventory",
+  "description": "Structured inventory and quality assessment of source documents before medication data extraction. This schema does not claim OCR or verify clinical content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_inventory_id",
+    "processed_at",
+    "documents",
+    "overall_status"
+  ],
+  "properties": {
+    "document_inventory_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "patient_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "encounter_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "processed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/document"
+      }
+    },
+    "overall_status": {
+      "enum": [
+        "ready_for_extraction",
+        "needs_review",
+        "blocked",
+        "no_documents"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "document_name",
+        "document_type",
+        "information_source",
+        "treatment_period",
+        "readability_status",
+        "completeness_status",
+        "missing_pages",
+        "unclear_information",
+        "conflicting_information",
+        "review_required"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "document_type": {
+          "enum": [
+            "prescription_record",
+            "medication_history",
+            "inpatient_medication_chart",
+            "discharge_summary",
+            "laboratory_report",
+            "clinical_note",
+            "other",
+            "unknown"
+          ]
+        },
+        "information_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "treatment_period": {
+          "enum": [
+            "pre_admission",
+            "during_hospitalization",
+            "at_discharge",
+            "other",
+            "unknown"
+          ]
+        },
+        "readability_status": {
+          "enum": [
+            "readable",
+            "partially_readable",
+            "unreadable",
+            "not_assessed"
+          ]
+        },
+        "completeness_status": {
+          "enum": [
+            "complete",
+            "incomplete",
+            "unknown"
+          ]
+        },
+        "page_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "pages_received": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        },
+        "missing_pages": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        },
+        "unclear_information": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conflicting_information": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "review_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extraction_input_available": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
