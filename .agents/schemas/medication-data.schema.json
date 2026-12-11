@@ -1,0 +1,394 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chyn2547chw-coder.github.io/MediReconcile-Agent/schemas/medication-data.schema.json",
+  "title": "MediReconcile-Agent Medication Data Schema",
+  "description": "Standardized data structure for patient information, medication records, source traceability, and verification metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "patient",
+    "encounter",
+    "medication_records"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "patient": {
+      "$ref": "#/$defs/patient"
+    },
+    "encounter": {
+      "$ref": "#/$defs/encounter"
+    },
+    "medication_records": {
+      "type": "array",
+      "description": "Medication records extracted from available patient documents and medication sources.",
+      "items": {
+        "$ref": "#/$defs/medication_record"
+      }
+    },
+    "processing_metadata": {
+      "$ref": "#/$defs/processing_metadata"
+    }
+  },
+  "$defs": {
+    "patient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "patient_id"
+      ],
+      "properties": {
+        "patient_id": {
+          "type": "string",
+          "description": "De-identified patient identifier."
+        },
+        "age": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "sex": {
+          "type": ["string", "null"],
+          "enum": [
+            "male",
+            "female",
+            "other",
+            "unknown",
+            null
+          ]
+        },
+        "weight_kg": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "height_cm": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "allergies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/allergy"
+          },
+          "default": []
+        },
+        "medical_conditions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "condition_name"
+            ],
+            "properties": {
+              "condition_name": {
+                "type": "string"
+              },
+              "clinical_code": {
+                "type": ["string", "null"]
+              },
+              "status": {
+                "type": ["string", "null"],
+                "enum": [
+                  "active",
+                  "historical",
+                  "resolved",
+                  "unknown",
+                  null
+                ]
+              }
+            }
+          },
+          "default": []
+        }
+      }
+    },
+    "allergy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "substance"
+      ],
+      "properties": {
+        "substance": {
+          "type": "string"
+        },
+        "reaction": {
+          "type": ["string", "null"]
+        },
+        "severity": {
+          "type": ["string", "null"],
+          "enum": [
+            "mild",
+            "moderate",
+            "severe",
+            "unknown",
+            null
+          ]
+        },
+        "verification_status": {
+          "$ref": "#/$defs/verification_status"
+        }
+      }
+    },
+    "encounter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "encounter_id"
+      ],
+      "properties": {
+        "encounter_id": {
+          "type": "string"
+        },
+        "encounter_type": {
+          "type": ["string", "null"],
+          "description": "Examples: admission, discharge, outpatient, transfer."
+        },
+        "admission_date": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "discharge_date": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "reconciliation_date": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "clinical_context": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "medication_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "medication",
+        "source"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "description": "Unique identifier for each medication record."
+        },
+        "medication": {
+          "$ref": "#/$defs/medication"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "medication_status": {
+          "type": ["string", "null"],
+          "enum": [
+            "current",
+            "historical",
+            "discontinued",
+            "newly_prescribed",
+            "unknown",
+            null
+          ]
+        },
+        "reconciliation_status": {
+          "type": ["string", "null"],
+          "enum": [
+            "continued",
+            "added",
+            "discontinued",
+            "modified",
+            "unresolved",
+            "not_assessed",
+            null
+          ]
+        },
+        "original_values": {
+          "type": "object",
+          "description": "Preserves medication information as originally extracted from the source.",
+          "additionalProperties": true
+        },
+        "standardization_status": {
+          "type": ["string", "null"],
+          "enum": [
+            "standardized",
+            "partially_standardized",
+            "unverified",
+            "not_assessed",
+            null
+          ]
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "clinical_notes": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "medication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "medication_name"
+      ],
+      "properties": {
+        "medication_name": {
+          "type": "string",
+          "description": "Medication name as identified from the available source."
+        },
+        "generic_name": {
+          "type": ["string", "null"]
+        },
+        "brand_name": {
+          "type": ["string", "null"]
+        },
+        "strength": {
+          "type": ["string", "null"],
+          "description": "Medication strength, including its unit."
+        },
+        "dosage_form": {
+          "type": ["string", "null"]
+        },
+        "dose": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "dose_unit": {
+          "type": ["string", "null"]
+        },
+        "route": {
+          "type": ["string", "null"]
+        },
+        "frequency": {
+          "type": ["string", "null"]
+        },
+        "indication": {
+          "type": ["string", "null"]
+        },
+        "duration": {
+          "type": ["string", "null"]
+        },
+        "start_date": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "end_date": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "prn": {
+          "type": ["boolean", "null"],
+          "description": "Whether the medication is prescribed as needed."
+        },
+        "prn_indication": {
+          "type": ["string", "null"]
+        },
+        "administration_instructions": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_type"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "source_type": {
+          "type": "string",
+          "description": "Examples: prescription, medication_chart, discharge_summary, patient_interview."
+        },
+        "document_name": {
+          "type": ["string", "null"]
+        },
+        "document_date": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "page_number": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "location_in_document": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/verification_status"
+        },
+        "confidence_score": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Model confidence score, not a measure of clinical correctness."
+        },
+        "verified_by": {
+          "type": ["string", "null"]
+        },
+        "verification_date": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "unverified",
+        "needs_review",
+        "not_available"
+      ]
+    },
+    "processing_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "processed_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "processed_by": {
+          "type": ["string", "null"]
+        },
+        "workflow_stage": {
+          "type": ["string", "null"]
+        },
+        "overall_status": {
+          "type": ["string", "null"],
+          "enum": [
+            "PASS",
+            "NEEDS_REVIEW",
+            "FAIL",
+            null
+          ]
+        },
+        "unresolved_issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    }
+  }
+}
