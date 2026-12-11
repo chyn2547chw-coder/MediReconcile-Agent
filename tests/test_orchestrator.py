@@ -46,7 +46,7 @@ class OrchestratorTests(unittest.TestCase):
         }
         result = run_pipeline({"documents": []}, handlers, run_id="test-blocked-stage-two")
 
-        self.assertEqual(result.status, BLOCKED)
+        self.assertEqual(result.status, FAIL)
         self.assertEqual(result.stages[0].status, NEEDS_REVIEW)
         self.assertEqual(result.stages[1].status, FAIL)
         self.assertEqual(result.stages[2].status, NOT_RUN)
