@@ -162,6 +162,10 @@ def run_pipeline(
         from .medication_reconciliation import medication_reconciliation_handler
 
         configured_handlers["stage_04"] = medication_reconciliation_handler
+    if "stage_05" not in configured_handlers:
+        from .discrepancy_assessment import discrepancy_assessment_handler
+
+        configured_handlers["stage_05"] = discrepancy_assessment_handler
     if "stage_03" not in configured_handlers:
         from .medication_standardization import medication_standardization_handler
 
