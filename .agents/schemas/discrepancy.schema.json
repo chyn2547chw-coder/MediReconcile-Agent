@@ -1,1 +1,205 @@
 
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Medication Discrepancy Assessment",
+  "description": "Schema for documenting and assessing medication discrepancies during medication reconciliation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assessment_id",
+    "patient_id",
+    "assessment_date",
+    "discrepancies",
+    "overall_assessment_status"
+  ],
+  "properties": {
+    "assessment_id": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "encounter_id": {
+      "type": ["string", "null"]
+    },
+    "reconciliation_id": {
+      "type": ["string", "null"]
+    },
+    "assessment_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assessed_by": {
+      "type": ["string", "null"]
+    },
+    "discrepancies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/discrepancy"
+      }
+    },
+    "overall_assessment_status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "partially_completed",
+        "needs_review",
+        "failed"
+      ]
+    },
+    "summary": {
+      "type": ["string", "null"]
+    }
+  },
+  "$defs": {
+    "discrepancy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discrepancy_id",
+        "medication_name",
+        "discrepancy_type",
+        "intentionality",
+        "severity",
+        "assessment_status"
+      ],
+      "properties": {
+        "discrepancy_id": {
+          "type": "string"
+        },
+        "medication_record_id": {
+          "type": ["string", "null"]
+        },
+        "medication_name": {
+          "type": "string"
+        },
+        "generic_name": {
+          "type": ["string", "null"]
+        },
+        "discrepancy_type": {
+          "type": "string",
+          "enum": [
+            "medication_omission",
+            "medication_commission",
+            "incorrect_medication",
+            "incorrect_dose",
+            "incorrect_frequency",
+            "incorrect_route",
+            "incorrect_dosage_form",
+            "therapeutic_duplication",
+            "incorrect_duration",
+            "incorrect_instructions",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "previous_value": {
+          "type": ["string", "null"]
+        },
+        "expected_value": {
+          "type": ["string", "null"]
+        },
+        "actual_value": {
+          "type": ["string", "null"]
+        },
+        "intentionality": {
+          "type": "string",
+          "enum": [
+            "intentional",
+            "unintentional",
+            "unclear",
+            "not_assessed"
+          ]
+        },
+        "intentionality_rationale": {
+          "type": ["string", "null"]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "critical",
+            "undetermined"
+          ]
+        },
+        "severity_rationale": {
+          "type": ["string", "null"]
+        },
+        "potential_clinical_consequences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "supporting_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "default": []
+        },
+        "assessment_status": {
+          "type": "string",
+          "enum": [
+            "identified",
+            "under_review",
+            "confirmed",
+            "resolved",
+            "unable_to_determine"
+          ]
+        },
+        "recommended_action": {
+          "type": ["string", "null"]
+        },
+        "requires_pharmacist_review": {
+          "type": "boolean",
+          "default": true
+        },
+        "related_drug_interaction_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_id",
+        "evidence_description"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "evidence_description": {
+          "type": "string"
+        },
+        "page_number": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "document_date": {
+          "type": ["string", "null"],
+          "format": "date"
+        }
+      }
+    }
+  }
+}
+
