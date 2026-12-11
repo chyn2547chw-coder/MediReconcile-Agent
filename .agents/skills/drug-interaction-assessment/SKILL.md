@@ -280,3 +280,18 @@ Before completing the assessment:
 ## 8. Next Workflow
 
 Forward verified drug interactions, mechanisms, severity classifications, patient-specific risk factors, and management recommendations to the Clinical Risk Assessment Skill for integrated evaluation of overall medication-related risks.
+
+
+## 9. Implementation Handoff and Integration Limitations
+
+The Stage 6 implementation consumes the Stage 4 `reconciliation` output and accepts optional `interaction_candidates` and `interaction_screening_resources` supplied by an explicitly connected screening service.
+
+Until an interaction database or verified reference adapter is connected:
+- Do not generate drug pairs by name matching or claim that a drug-interaction check was performed.
+- An empty candidate list produces `not_performed`, an empty interaction list, and explicit missing-information notes.
+- A candidate is not marked `verified` unless it includes evidence and a screening resource is explicitly recorded as `accessed`.
+- Unverified candidates retain unknown mechanism, severity, and clinical significance.
+- The medication inventory derived from reconciliation is contextual only; the current/active status of each medication must be confirmed before a complete screen.
+- All findings require pharmacist review. No prescription is stopped, changed, or replaced automatically.
+
+The current implementation does not connect to Lexicomp, Micromedex, Stockley's, or another interaction database. It does not autonomously screen drug-food, drug-herb, drug-disease, or drug-laboratory interactions. These capabilities require a verified external data source and an adapter that records the actual source, access status, evidence, and date.
