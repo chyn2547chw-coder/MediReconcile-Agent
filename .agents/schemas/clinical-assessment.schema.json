@@ -1,4 +1,3 @@
-
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Clinical Assessment",
@@ -21,17 +20,26 @@
       "type": "string"
     },
     "encounter_id": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "discrepancy_assessment_id": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "assessment_date": {
       "type": "string",
       "format": "date-time"
     },
     "assessed_by": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "patient_context": {
       "$ref": "#/$defs/patient_context"
@@ -52,15 +60,17 @@
     "overall_risk_level": {
       "type": "string",
       "enum": [
-        "low",
-        "moderate",
         "high",
-        "critical",
-        "undetermined"
+        "moderate",
+        "low",
+        "unassessable"
       ]
     },
     "risk_rationale": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "missing_information": {
       "type": "array",
@@ -83,7 +93,10 @@
       "default": true
     },
     "clinical_notes": {
-      "type": ["string", "null"]
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "$defs": {
@@ -92,15 +105,24 @@
       "additionalProperties": false,
       "properties": {
         "age_years": {
-          "type": ["number", "null"],
+          "type": [
+            "number",
+            "null"
+          ],
           "minimum": 0
         },
         "weight_kg": {
-          "type": ["number", "null"],
+          "type": [
+            "number",
+            "null"
+          ],
           "exclusiveMinimum": 0
         },
         "height_cm": {
-          "type": ["number", "null"],
+          "type": [
+            "number",
+            "null"
+          ],
           "exclusiveMinimum": 0
         },
         "allergies": {
@@ -118,29 +140,47 @@
           "default": []
         },
         "renal_function": {
-          "type": ["object", "null"],
+          "type": [
+            "object",
+            "null"
+          ],
           "additionalProperties": false,
           "properties": {
             "scr_mg_dl": {
-              "type": ["number", "null"],
+              "type": [
+                "number",
+                "null"
+              ],
               "exclusiveMinimum": 0
             },
             "egfr_ml_min_1_73m2": {
-              "type": ["number", "null"],
+              "type": [
+                "number",
+                "null"
+              ],
               "minimum": 0
             },
             "assessment_date": {
-              "type": ["string", "null"],
+              "type": [
+                "string",
+                "null"
+              ],
               "format": "date"
             }
           }
         },
         "hepatic_function": {
-          "type": ["object", "null"],
+          "type": [
+            "object",
+            "null"
+          ],
           "additionalProperties": false,
           "properties": {
             "clinical_status": {
-              "type": ["string", "null"]
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "relevant_lab_results": {
               "type": "array",
@@ -152,7 +192,10 @@
           }
         },
         "pregnancy_status": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "enum": [
             "pregnant",
             "not_pregnant",
@@ -196,11 +239,10 @@
         "clinical_significance": {
           "type": "string",
           "enum": [
-            "low",
-            "moderate",
             "high",
-            "critical",
-            "undetermined"
+            "moderate",
+            "low",
+            "unassessable"
           ]
         },
         "related_medication_ids": {
@@ -262,11 +304,10 @@
         "severity": {
           "type": "string",
           "enum": [
-            "low",
-            "moderate",
             "high",
-            "critical",
-            "undetermined"
+            "moderate",
+            "low",
+            "unassessable"
           ]
         },
         "related_medication_ids": {
@@ -291,7 +332,37 @@
           "default": []
         },
         "clinical_rationale": {
-          "type": ["string", "null"]
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "risk_likelihood": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Evidence-based qualitative assessment of the likelihood of potential harm. Do not assign an unsupported numerical score."
+        },
+        "priority": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "urgent",
+            "timely",
+            "routine",
+            null
+          ],
+          "description": "Priority for clinical review or intervention."
+        },
+        "recommended_action": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Proposed action for pharmacist or prescriber consideration; not an authorized medication order."
         }
       }
     }
