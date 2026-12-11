@@ -1,0 +1,321 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chyn2547chw-coder.github.io/MediReconcile-Agent/schemas/reconciliation.schema.json",
+  "title": "MediReconcile-Agent Reconciliation Schema",
+  "description": "Structured representation of medication reconciliation findings across different sources and stages of care.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reconciliation_id",
+    "patient_id",
+    "encounter_id",
+    "reconciliation_date",
+    "source_records",
+    "reconciled_medications",
+    "overall_status"
+  ],
+  "properties": {
+    "reconciliation_id": {
+      "type": "string",
+      "description": "Unique identifier for the reconciliation process."
+    },
+    "patient_id": {
+      "type": "string",
+      "description": "Must correspond to the patient identifier in medication-data.schema.json."
+    },
+    "encounter_id": {
+      "type": "string",
+      "description": "Must correspond to the encounter identifier in medication-data.schema.json."
+    },
+    "reconciliation_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reconciliation_performed_by": {
+      "type": ["string", "null"]
+    },
+    "source_records": {
+      "type": "array",
+      "description": "Medication records from different sources used in reconciliation.",
+      "items": {
+        "$ref": "#/$defs/source_record"
+      },
+      "minItems": 1
+    },
+    "reconciled_medications": {
+      "type": "array",
+      "description": "Medication records with their reconciliation findings.",
+      "items": {
+        "$ref": "#/$defs/reconciled_medication"
+      }
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "partially_completed",
+        "needs_review",
+        "failed"
+      ]
+    },
+    "unresolved_issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unresolved_issue"
+      },
+      "default": []
+    },
+    "summary": {
+      "type": ["string", "null"]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "not_verified",
+        "needs_review",
+        "verified"
+      ],
+      "default": "not_verified"
+    }
+  },
+  "$defs": {
+    "source_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "source_id",
+        "care_stage"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "description": "Record ID from the medication data schema."
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "care_stage": {
+          "type": "string",
+          "enum": [
+            "pre_admission",
+            "during_admission",
+            "discharge",
+            "outpatient",
+            "transfer",
+            "other",
+            "unknown"
+          ]
+        },
+        "source_date": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "source_description": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "reconciled_medication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reconciled_record_id",
+        "medication_name",
+        "source_record_ids",
+        "reconciliation_status"
+      ],
+      "properties": {
+        "reconciled_record_id": {
+          "type": "string"
+        },
+        "medication_name": {
+          "type": "string"
+        },
+        "generic_name": {
+          "type": ["string", "null"]
+        },
+        "source_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "References to source record IDs used for this medication."
+        },
+        "reconciliation_status": {
+          "type": "string",
+          "enum": [
+            "continued",
+            "added",
+            "discontinued",
+            "modified",
+            "unresolved",
+            "not_assessed"
+          ]
+        },
+        "pre_admission_regimen": {
+          "$ref": "#/$defs/regimen"
+        },
+        "during_admission_regimen": {
+          "$ref": "#/$defs/regimen"
+        },
+        "discharge_regimen": {
+          "$ref": "#/$defs/regimen"
+        },
+        "identified_changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/regimen_change"
+          },
+          "default": []
+        },
+        "discrepancy_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "clinical_rationale": {
+          "type": ["string", "null"]
+        },
+        "review_required": {
+          "type": "boolean",
+          "default": false
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "regimen": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "dose": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
+        "dose_unit": {
+          "type": ["string", "null"]
+        },
+        "strength": {
+          "type": ["string", "null"]
+        },
+        "dosage_form": {
+          "type": ["string", "null"]
+        },
+        "route": {
+          "type": ["string", "null"]
+        },
+        "frequency": {
+          "type": ["string", "null"]
+        },
+        "duration": {
+          "type": ["string", "null"]
+        },
+        "prn": {
+          "type": ["boolean", "null"]
+        },
+        "administration_instructions": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "regimen_change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "change_type",
+        "description"
+      ],
+      "properties": {
+        "change_type": {
+          "type": "string",
+          "enum": [
+            "medication_added",
+            "medication_discontinued",
+            "dose_changed",
+            "frequency_changed",
+            "route_changed",
+            "dosage_form_changed",
+            "duration_changed",
+            "other"
+          ]
+        },
+        "previous_value": {
+          "type": ["string", "null"]
+        },
+        "new_value": {
+          "type": ["string", "null"]
+        },
+        "description": {
+          "type": "string"
+        },
+        "change_date": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "intentionality": {
+          "type": "string",
+          "enum": [
+            "intentional",
+            "unintentional",
+            "unclear",
+            "not_assessed"
+          ],
+          "default": "not_assessed"
+        },
+        "supporting_source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "unresolved_issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issue_id",
+        "description",
+        "status"
+      ],
+      "properties": {
+        "issue_id": {
+          "type": "string"
+        },
+        "related_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "description": {
+          "type": "string"
+        },
+        "reason": {
+          "type": ["string", "null"]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "clarification_required",
+            "resolved"
+          ]
+        },
+        "recommended_action": {
+          "type": ["string", "null"]
+        }
+      }
+    }
+  }
+}
