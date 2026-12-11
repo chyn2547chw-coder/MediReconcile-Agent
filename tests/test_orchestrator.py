@@ -77,6 +77,48 @@ class OrchestratorTests(unittest.TestCase):
         self.assertIn("simulated tool outage", result.stages[0].errors[0])
         self.assertEqual(result.stages[1].status, NOT_RUN)
 
+
+    def test_default_pipeline_runs_all_ten_stages_and_builds_final_report(self):
+        initial_input = {
+            "patient_id": "patient-e2e-001",
+            "encounter_id": "encounter-e2e-001",
+            "documents": [],
+            "medication_candidates": [{
+                "record_id": "med-e2e-001",
+                "medication": {
+                    "medication_name": "Metformin",
+                    "strength": "500 mg",
+                    "dosage_form": "tablet",
+                    "dose": 1,
+                    "dose_unit": "tablet",
+                    "route": "oral",
+                    "frequency": "twice daily",
+                },
+                "source": {
+                    "source_id": "source-e2e-001",
+                    "source_type": "prescription",
+                    "document_name": "Synthetic prescription",
+                    "page_number": 1,
+                },
+            }],
+            "care_stage_by_source_id": {"source-e2e-001": "pre_admission"},
+        }
+
+        result = run_pipeline(initial_input, run_id="synthetic-e2e-all-ten-stages")
+
+        self.assertEqual(len(result.stages), 10)
+        self.assertEqual([stage.stage_id for stage in result.stages],
+                         [f"stage_{index:02d}" for index in range(1, 11)])
+        self.assertTrue(all(stage.status not in {FAIL, BLOCKED, NOT_RUN} for stage in result.stages))
+        self.assertIn("verification_report", result.outputs)
+        self.assertIn("final_report", result.outputs)
+        report = result.outputs["final_report"]
+        self.assertEqual(report["patient_id"], "patient-e2e-001")
+        self.assertEqual(report["approval_status"], "not_approved")
+        self.assertTrue(report["requires_pharmacist_review"])
+        self.assertEqual(report["verification_status"], result.outputs["verification_report"]["overall_status"])
+        self.assertEqual(result.status, NEEDS_REVIEW)
+
     def test_all_ten_stages_are_declared_in_workflow_order(self):
         self.assertEqual(len(STAGES), 10)
         self.assertEqual([stage.stage_id for stage in STAGES], [f"stage_{i:02d}" for i in range(1, 11)])
