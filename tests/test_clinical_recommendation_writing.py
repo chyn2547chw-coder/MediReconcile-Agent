@@ -16,14 +16,14 @@ from src.medireconcile.clinical_recommendation_writing import (
 def inputs():
     reconciliation = {
         "reconciliation_id": "REC-8", "patient_id": "P-008", "encounter_id": "E-008",
-        "reconciled_medications": [{"reconciled_record_id": "RM-8", "medication_name": "Drug X", "generic_name": "drug x"}],
+        "reconciled_medications": [{"reconciled_record_id": "RM-8", "medication_name": "Drug X", "generic_name": "drug x", "source_record_ids": ["SRC-8"]}],
     }
     discrepancy = {
         "assessment_id": "DISC-8",
         "discrepancies": [{
             "discrepancy_id": "D-8", "medication_name": "Drug X", "generic_name": "drug x",
             "discrepancy_type": "incorrect_dose", "description": "Dose differs between sources.",
-            "medication_record_id": "RM-8", "priority": "timely", "assessment_status": "identified",
+            "medication_record_id": "SRC-8", "priority": "timely", "assessment_status": "identified",
             "potential_clinical_consequences": [],
         }],
     }
@@ -54,6 +54,7 @@ class ClinicalRecommendationWritingTests(unittest.TestCase):
         self.assertEqual(result["overall_status"], "needs_review")
         self.assertTrue(result["requires_pharmacist_review"])
         self.assertEqual(result["recommendations"][0]["related_discrepancy_ids"], ["D-8"])
+        self.assertEqual(result["recommendations"][0]["medications_involved"][0]["reconciled_record_id"], "RM-8")
         self.assertEqual(result["recommendations"][1]["related_interaction_ids"], ["I-8"])
         self.assertEqual(result["recommendations"][2]["related_clinical_risk_ids"], ["R-8"])
 
