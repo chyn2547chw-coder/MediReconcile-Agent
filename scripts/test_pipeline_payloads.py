@@ -30,7 +30,7 @@ def load_json(path: Path):
 
 
 def require_subset(actual, expected, label: str) -> None:
-    missing = set(expected) - set(actual)
+    missing = set(actual) - set(expected)
     if missing:
         raise AssertionError(f"{label} references missing IDs: {sorted(missing)}")
 
