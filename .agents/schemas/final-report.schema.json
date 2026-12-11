@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MediReconcile-Agent Final Medication Reconciliation Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_id",
+    "report_title",
+    "patient_id",
+    "generated_at",
+    "document_status",
+    "verification_status",
+    "patient_information",
+    "purpose_and_context",
+    "document_sources",
+    "document_inventory",
+    "medication_history",
+    "reconciled_medication_list",
+    "discrepancy_findings",
+    "drug_interaction_findings",
+    "clinical_risk_assessment",
+    "clinical_recommendations",
+    "monitoring_and_follow_up",
+    "unresolved_issues",
+    "verification_summary",
+    "references",
+    "final_remarks",
+    "requires_pharmacist_review",
+    "approval_status"
+  ],
+  "properties": {
+    "report_id": {
+      "type": "string"
+    },
+    "report_title": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "encounter_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prepared_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "document_status": {
+      "enum": [
+        "draft_for_professional_review",
+        "unverified_draft"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "PASS",
+        "NEEDS_REVIEW",
+        "FAIL",
+        "unknown"
+      ]
+    },
+    "patient_information": {
+      "type": "object"
+    },
+    "purpose_and_context": {
+      "type": "object"
+    },
+    "document_sources": {
+      "type": "array"
+    },
+    "document_inventory": {
+      "type": "object"
+    },
+    "medication_history": {
+      "type": "object",
+      "required": [
+        "extracted_records",
+        "standardized_records",
+        "source_documents"
+      ],
+      "properties": {
+        "extracted_records": {
+          "type": "array"
+        },
+        "standardized_records": {
+          "type": "array"
+        },
+        "source_documents": {
+          "type": "array"
+        }
+      }
+    },
+    "reconciled_medication_list": {
+      "type": "array"
+    },
+    "discrepancy_findings": {
+      "type": "array"
+    },
+    "drug_interaction_findings": {
+      "type": "array"
+    },
+    "clinical_risk_assessment": {
+      "type": "object"
+    },
+    "clinical_recommendations": {
+      "type": "array"
+    },
+    "monitoring_and_follow_up": {
+      "type": "array"
+    },
+    "unresolved_issues": {
+      "type": "array"
+    },
+    "verification_summary": {
+      "type": "object"
+    },
+    "references": {
+      "type": "array"
+    },
+    "final_remarks": {
+      "type": "object",
+      "required": [
+        "summary",
+        "outstanding_items",
+        "warnings"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "outstanding_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requires_pharmacist_review": {
+      "const": true
+    },
+    "approval_status": {
+      "const": "not_approved"
+    }
+  }
+}
