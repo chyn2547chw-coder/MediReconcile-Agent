@@ -20,6 +20,8 @@ EXPECTED_FILES = {
     "drug-interaction.schema.json",
     "clinical-recommendation.schema.json",
     "document-inventory.schema.json",
+    "output-verification.schema.json",
+    "final-report.schema.json",
 }
 
 
@@ -78,6 +80,8 @@ def validate_handoffs(s: dict[str, dict]) -> None:
     interaction = s["drug-interaction.schema.json"]
     recommendation = s["clinical-recommendation.schema.json"]
     document_inventory = s["document-inventory.schema.json"]
+    output_verification = s["output-verification.schema.json"]
+    final_report = s["final-report.schema.json"]
 
     checks = [
         (document_inventory, ("properties", "documents", "items", "properties", "document_id"), "document-inventory.documents[].document_id"),
@@ -100,6 +104,11 @@ def validate_handoffs(s: dict[str, dict]) -> None:
         (recommendation, ("properties", "clinical_assessment_id"), "clinical-recommendation.clinical_assessment_id"),
         (recommendation, ("properties", "drug_interaction_assessment_id"), "clinical-recommendation.drug_interaction_assessment_id"),
         (recommendation, ("$defs", "recommendation", "properties", "related_interaction_ids"), "clinical-recommendation.recommendations[].related_interaction_ids"),
+        (output_verification, ("properties", "overall_status"), "output-verification.overall_status"),
+        (output_verification, ("properties", "findings", "items", "properties", "finding_id"), "output-verification.findings[].finding_id"),
+        (final_report, ("properties", "verification_summary"), "final-report.verification_summary"),
+        (final_report, ("properties", "reconciled_medication_list"), "final-report.reconciled_medication_list"),
+        (final_report, ("properties", "approval_status"), "final-report.approval_status"),
     ]
 
     for schema, path, label in checks:
