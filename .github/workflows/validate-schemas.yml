@@ -7,12 +7,16 @@ on:
       - ".agents/schemas/**"
       - "scripts/validate_schemas.py"
       - "scripts/test_pipeline_payloads.py"
+      - "src/**"
       - "tests/**"
       - ".github/workflows/validate-schemas.yml"
   pull_request:
     paths:
       - ".agents/schemas/**"
       - "scripts/validate_schemas.py"
+      - "scripts/test_pipeline_payloads.py"
+      - "src/**"
+      - "tests/**"
       - ".github/workflows/validate-schemas.yml"
   workflow_dispatch:
 
