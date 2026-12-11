@@ -1,4 +1,7 @@
-"""Stage 10: assemble a traceable medication reconciliation report."""
+"""Stage 10: assemble a traceable medication reconciliation report.
+
+Outputs remain review-only and retain upstream verification limitations.
+"""
 from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Mapping
