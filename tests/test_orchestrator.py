@@ -20,9 +20,10 @@ class OrchestratorTests(unittest.TestCase):
         result = run_pipeline({"documents": []}, {}, run_id="test-no-handlers")
 
         self.assertEqual(result.status, BLOCKED)
-        self.assertEqual(result.stages[0].status, BLOCKED)
-        self.assertTrue(all(stage.status == NOT_RUN for stage in result.stages[1:]))
-        self.assertEqual(result.outputs, {})
+        self.assertEqual(result.stages[0].status, NEEDS_REVIEW)
+        self.assertEqual(result.stages[1].status, BLOCKED)
+        self.assertTrue(all(stage.status == NOT_RUN for stage in result.stages[2:]))
+        self.assertIn("document_inventory", result.outputs)
 
     def test_stops_after_first_unconfigured_stage(self):
         handlers = {
