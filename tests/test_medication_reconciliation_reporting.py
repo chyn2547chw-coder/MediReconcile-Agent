@@ -1,6 +1,6 @@
 """Tests for Stage 10 reporting."""
 import unittest
-from src.medireconcile.medication_reconciliation_reporting import generate_medication_reconciliation_report, render_report_markdown
+from src.medireconcile import generate_medication_reconciliation_report, render_report_markdown, verify_workflow_outputs
 
 def payloads():
     return [
@@ -28,6 +28,10 @@ class ReportingTests(unittest.TestCase):
         report = generate_medication_reconciliation_report(*values)
         self.assertEqual(report["document_status"], "draft_for_professional_review")
         self.assertEqual(report["approval_status"], "not_approved")
+    def test_stage_9_and_10_functions_are_exported(self):
+        self.assertTrue(callable(generate_medication_reconciliation_report))
+        self.assertTrue(callable(render_report_markdown))
+        self.assertTrue(callable(verify_workflow_outputs))
     def test_markdown_renderer(self):
         markdown = render_report_markdown(generate_medication_reconciliation_report(*payloads()))
         self.assertIn("# Medication Reconciliation Report", markdown)
