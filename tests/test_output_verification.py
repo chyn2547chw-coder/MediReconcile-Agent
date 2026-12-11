@@ -64,6 +64,19 @@ class OutputVerificationTests(unittest.TestCase):
         self.assertTrue(report["handoff_ready"])
         self.assertTrue(report["findings"])
 
+
+    def test_recommendation_with_unknown_reconciled_medication_fails(self):
+        values = fixtures()
+        values[4]["recommendations"] = [{
+            "recommendation_id":"r-med","clinical_problem":"Problem","recommended_intervention":"Review",
+            "priority":"undetermined","recommendation_status":"requires_review","clinical_rationale":"Rationale",
+            "medications_involved":[{"medication_name":"Drug X","reconciled_record_id":"missing-med"}],
+            "requires_professional_approval":True
+        }]
+        report = verify_workflow_outputs(*values)
+        self.assertEqual(report["overall_status"], "FAIL")
+        self.assertTrue(any("Unknown reconciled medication identifier" in item["description"] for item in report["findings"]))
+
     def test_invalid_schema_payload_fails(self):
         values = fixtures()
         values[0]["patient_id"] = None
