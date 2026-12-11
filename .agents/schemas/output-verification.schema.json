@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MediReconcile-Agent Output Verification Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verification_report_id",
+    "patient_id",
+    "verified_at",
+    "sections",
+    "findings",
+    "overall_status",
+    "handoff_ready",
+    "requires_pharmacist_review",
+    "limitations",
+    "summary"
+  ],
+  "properties": {
+    "verification_report_id": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "encounter_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "section",
+          "status",
+          "checks_performed",
+          "issues"
+        ],
+        "properties": {
+          "section": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "NEEDS_REVIEW",
+              "FAIL"
+            ]
+          },
+          "checks_performed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "severity",
+          "section",
+          "description",
+          "required_action"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "major",
+              "minor"
+            ]
+          },
+          "section": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "required_action": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "overall_status": {
+      "enum": [
+        "PASS",
+        "NEEDS_REVIEW",
+        "FAIL"
+      ]
+    },
+    "handoff_ready": {
+      "type": "boolean"
+    },
+    "requires_pharmacist_review": {
+      "type": "boolean"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string"
+    }
+  }
+}
