@@ -150,6 +150,10 @@ def run_pipeline(
         from .document_processing import document_processing_handler
 
         configured_handlers["stage_01"] = document_processing_handler
+    if "stage_02" not in configured_handlers:
+        from .medication_extraction import medication_extraction_handler
+
+        configured_handlers["stage_02"] = medication_extraction_handler
     context: dict[str, Any] = {"input": dict(initial_input), "outputs": {}}
     records: list[StageRecord] = []
     pipeline_status = PASS
