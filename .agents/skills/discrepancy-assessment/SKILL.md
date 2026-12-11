@@ -195,3 +195,18 @@ Before finalizing the assessment:
 ## 8. Next Workflow
 
 Forward assessed discrepancies, severity classifications, potential DRPs, and clinical recommendations to the Drug Interaction Assessment Skill for further evaluation of potential medication interactions.
+
+
+## 9. Implementation Handoff and Safety Requirements
+
+The Stage 5 implementation consumes the Stage 4 `reconciliation` output. Each documented item in `identified_changes` is converted into a structured discrepancy finding and linked to the originating medication record and source records where available.
+
+The implementation is deliberately conservative:
+- A regimen difference is not automatically a medication error or a DRP.
+- `potential_drp` remains empty unless a supported clinical assessment is available; this deterministic stage does not infer a DRP from a change label alone.
+- Severity is set to `unassessable` when patient-specific indication, clinical status, exposure duration, and outcome data are insufficient.
+- Intentionality is preserved from Stage 4 and is not upgraded without prescriber documentation.
+- Findings are marked for pharmacist review. Recommendations are limited to verifying the regimen and clarifying the rationale; medication orders are never modified.
+- Evidence links use the source identifiers already present in Stage 4. Missing evidence is not fabricated.
+
+The current implementation does not perform autonomous clinical judgement, retrieve external guidelines, or calculate harm probability. A qualified pharmacist or prescriber must complete clinical classification using the full patient record.
