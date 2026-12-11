@@ -34,3 +34,6 @@ jobs:
 
       - name: Validate schemas and handoff fields
         run: python scripts/validate_schemas.py
+
+      - name: Validate synthetic end-to-end payloads and ID handoffs
+        run: python scripts/test_pipeline_payloads.py
