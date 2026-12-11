@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Drug Interaction Assessment",
+  "description": "Structured assessment of potential drug-drug, drug-food, drug-herb, drug-disease, and drug-laboratory test interactions, including patient-specific risks, management, monitoring, and traceable evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assessment_id",
+    "patient_id",
+    "assessment_date",
+    "interactions",
+    "overall_assessment_status"
+  ],
+  "properties": {
+    "assessment_id": {
+      "type": "string"
+    },
+    "patient_id": {
+      "type": "string"
+    },
+    "encounter_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reconciliation_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "References reconciliation.schema.json root reconciliation_id when available."
+    },
+    "assessed_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "assessment_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "screening_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "drug_drug",
+          "drug_food",
+          "drug_herb",
+          "drug_disease",
+          "drug_laboratory"
+        ]
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "screening_resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/screening_resource"
+      },
+      "default": []
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interaction"
+      }
+    },
+    "overall_assessment_status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "partially_completed",
+        "needs_review",
+        "not_performed",
+        "failed"
+      ]
+    },
+    "summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "requires_pharmacist_review": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "$defs": {
+    "interaction_agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_name",
+        "agent_type"
+      ],
+      "properties": {
+        "agent_name": {
+          "type": "string"
+        },
+        "generic_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agent_type": {
+          "type": "string",
+          "enum": [
+            "medication",
+            "food",
+            "herb",
+            "supplement",
+            "disease",
+            "laboratory_test",
+            "other"
+          ]
+        },
+        "medication_record_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "References medication_records[].record_id in medication-data.schema.json."
+        },
+        "reconciled_record_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "References reconciled_medications[].reconciled_record_id in reconciliation.schema.json."
+        },
+        "strength": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dose": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "route": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "frequency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "screening_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_name",
+        "access_status"
+      ],
+      "properties": {
+        "resource_name": {
+          "type": "string"
+        },
+        "resource_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "interaction_database",
+            "official_product_label",
+            "clinical_guideline",
+            "peer_reviewed_literature",
+            "other",
+            null
+          ]
+        },
+        "version_or_access_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "access_status": {
+          "type": "string",
+          "enum": [
+            "accessed",
+            "unavailable",
+            "not_accessed"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_name",
+        "evidence_description"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "source_name": {
+          "type": "string"
+        },
+        "source_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "interaction_database",
+            "official_product_label",
+            "clinical_guideline",
+            "peer_reviewed_literature",
+            "other",
+            null
+          ]
+        },
+        "source_version_or_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_description": {
+          "type": "string"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "accessed_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interaction_id",
+        "interaction_type",
+        "interacting_agents",
+        "mechanism_category",
+        "severity",
+        "clinical_significance",
+        "assessment_status"
+      ],
+      "properties": {
+        "interaction_id": {
+          "type": "string"
+        },
+        "interaction_type": {
+          "type": "string",
+          "enum": [
+            "drug_drug",
+            "drug_food",
+            "drug_herb",
+            "drug_disease",
+            "drug_laboratory",
+            "other"
+          ]
+        },
+        "interacting_agents": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/interaction_agent"
+          }
+        },
+        "mechanism_category": {
+          "type": "string",
+          "enum": [
+            "pharmacokinetic",
+            "pharmacodynamic",
+            "both",
+            "other",
+            "unknown"
+          ]
+        },
+        "mechanism_details": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "major",
+            "moderate",
+            "minor",
+            "unknown_unclassified"
+          ],
+          "description": "Use the consulted reference's severity terminology where possible; categories from different resources may not be interchangeable."
+        },
+        "clinical_significance": {
+          "type": "string",
+          "enum": [
+            "clinically_significant",
+            "potentially_significant",
+            "not_clinically_significant",
+            "unknown_unclassified"
+          ]
+        },
+        "clinical_consequences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "patient_risk_factors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "risk_likelihood": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Qualitative likelihood assessment supported by evidence; do not invent a numeric score."
+        },
+        "management_recommendations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "monitoring_parameters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "priority": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "urgent",
+            "timely",
+            "routine",
+            null
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "default": []
+        },
+        "assessment_status": {
+          "type": "string",
+          "enum": [
+            "identified",
+            "verified",
+            "needs_review",
+            "not_verified",
+            "unable_to_assess"
+          ]
+        },
+        "verification_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requires_pharmacist_review": {
+          "type": "boolean",
+          "default": true
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
