@@ -16,6 +16,18 @@ from src.medireconcile.orchestrator import (
 
 
 class OrchestratorTests(unittest.TestCase):
+    @staticmethod
+    def valid_document_inventory():
+        return {
+            "document_inventory_id": "inventory-test",
+            "patient_id": None,
+            "encounter_id": None,
+            "processed_at": "2026-12-11T00:00:00+00:00",
+            "documents": [],
+            "overall_status": "no_documents",
+            "summary": "No documents supplied for test.",
+        }
+
     def test_missing_handler_blocks_pipeline_without_fabricating_output(self):
         result = run_pipeline({"documents": []}, {}, run_id="test-no-handlers")
 
@@ -28,7 +40,7 @@ class OrchestratorTests(unittest.TestCase):
     def test_stops_after_first_unconfigured_stage(self):
         handlers = {
             "stage_01": lambda context: StageOutput(
-                payload={"documents_reviewed": 0}, status=NEEDS_REVIEW,
+                payload=self.valid_document_inventory(), status=NEEDS_REVIEW,
                 notes=["No documents supplied in this unit test."],
             )
         }
@@ -42,7 +54,7 @@ class OrchestratorTests(unittest.TestCase):
 
     def test_invalid_schema_output_fails_and_stops_downstream(self):
         handlers = {
-            "stage_01": lambda context: StageOutput(payload={"documents_reviewed": 1}),
+            "stage_01": lambda context: StageOutput(payload=self.valid_document_inventory()),
             "stage_02": lambda context: StageOutput(payload={"not_a_medication_data_payload": True}),
         }
         result = run_pipeline({"documents": ["synthetic"]}, handlers, run_id="test-invalid-schema")
