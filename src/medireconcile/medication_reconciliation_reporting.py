@@ -50,7 +50,7 @@ def generate_medication_reconciliation_report(document_inventory: Mapping[str, A
         "monitoring_and_follow_up": [{"recommendation_id": item.get("recommendation_id"), "monitoring_plan": item.get("monitoring_plan", []), "responsible_healthcare_professional": item.get("responsible_healthcare_professional"), "review_status": item.get("recommendation_status")} for item in recommendations if isinstance(item, Mapping)],
         "unresolved_issues": unresolved, "verification_summary": verification_report,
         "references": [e for item in recommendations if isinstance(item, Mapping) for e in _list(item, "supporting_evidence")] + [e for item in interactions if isinstance(item, Mapping) for e in _list(item, "evidence")],
-        "final_remarks": {"summary": reconciliation.get("summary") or "No reconciliation summary was supplied.", "outstanding_items": [item.get("description", "Unresolved issue") for item in unresolved if isinstance(item, Mapping)] + _list(verification_report, "limitations") + _list(clinical_recommendations, "missing_information"), "warnings": warnings},
+        "final_remarks": {"summary": reconciliation.get("summary") or "No reconciliation summary was supplied.", "outstanding_items": [item.get("description", "Unresolved issue") for item in unresolved if isinstance(item, Mapping)] + _list(verification_report, "limitations") + _list(clinical_assessment, "missing_information") + _list(clinical_recommendations, "missing_information") + _list(medication_data, "missing_information") + _list(standardized_medication_data, "missing_information"), "warnings": warnings},
         "requires_pharmacist_review": True, "approval_status": "not_approved"
     }
 
