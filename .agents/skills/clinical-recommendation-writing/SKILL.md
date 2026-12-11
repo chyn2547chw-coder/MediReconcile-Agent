@@ -1,5 +1,10 @@
+---
+name: clinical-recommendation-writing
+description: Generates structured, evidence-informed clinical recommendations and monitoring plans based on patient-specific clinical risk assessments for pharmacist review.
+---
 
 # Skill Name: Clinical Recommendation Writing Skill
+
 
 ## Description
 
