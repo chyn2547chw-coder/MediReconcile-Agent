@@ -1,8 +1,7 @@
-
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Medication Discrepancy Assessment",
-  "description": "Schema for documenting and assessing medication discrepancies during medication reconciliation.",
+  "description": "Schema for documenting and clinically assessing medication discrepancies during medication reconciliation.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -59,9 +58,13 @@
         "discrepancy_id",
         "medication_name",
         "discrepancy_type",
+        "clinical_assessment",
+        "potential_drp",
         "intentionality",
         "severity",
-        "assessment_status"
+        "priority",
+        "assessment_status",
+        "monitoring_parameters"
       ],
       "properties": {
         "discrepancy_id": {
@@ -80,8 +83,11 @@
           "type": "string",
           "enum": [
             "medication_omission",
+            "medication_addition",
+            "medication_discontinuation",
             "medication_commission",
             "incorrect_medication",
+            "incorrect_strength",
             "incorrect_dose",
             "incorrect_frequency",
             "incorrect_route",
@@ -94,6 +100,28 @@
         },
         "description": {
           "type": "string"
+        },
+        "clinical_assessment": {
+          "type": "string",
+          "description": "Clinical explanation of the discrepancy and its significance for this patient."
+        },
+        "potential_drp": {
+          "type": "array",
+          "description": "Potential drug-related problem categories supported by the available clinical information. An empty array means no DRP has been established.",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "unnecessary_drug_therapy",
+              "need_additional_drug_therapy",
+              "ineffective_drug_therapy",
+              "dosage_too_low",
+              "adverse_drug_reaction",
+              "dosage_too_high",
+              "nonadherence"
+            ]
+          },
+          "default": []
         },
         "previous_value": {
           "type": ["string", "null"]
@@ -119,15 +147,24 @@
         "severity": {
           "type": "string",
           "enum": [
-            "low",
-            "moderate",
             "high",
-            "critical",
-            "undetermined"
-          ]
+            "moderate",
+            "low",
+            "unassessable"
+          ],
+          "description": "Severity based on potential clinical consequences, not the number of discrepancies."
         },
         "severity_rationale": {
           "type": ["string", "null"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "urgent",
+            "timely",
+            "routine"
+          ],
+          "description": "Priority for clinical review or intervention."
         },
         "potential_clinical_consequences": {
           "type": "array",
@@ -155,6 +192,14 @@
         },
         "recommended_action": {
           "type": ["string", "null"]
+        },
+        "monitoring_parameters": {
+          "type": "array",
+          "description": "Clinical or laboratory parameters recommended for monitoring. Use an empty array when no monitoring is indicated or information is unavailable.",
+          "items": {
+            "type": "string"
+          },
+          "default": []
         },
         "requires_pharmacist_review": {
           "type": "boolean",
@@ -202,4 +247,3 @@
     }
   }
 }
-
