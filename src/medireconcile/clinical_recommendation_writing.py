@@ -55,9 +55,17 @@ def generate_clinical_recommendations(
         raise TypeError("evidence_records must be a list.")
 
     medication_by_id: dict[str, Mapping[str, Any]] = {}
+    source_record_to_reconciled_id: dict[str, str] = {}
     for med in reconciliation["reconciled_medications"]:
-        if isinstance(med, Mapping) and isinstance(med.get("reconciled_record_id"), str):
-            medication_by_id[med["reconciled_record_id"]] = med
+        if not isinstance(med, Mapping) or not isinstance(med.get("reconciled_record_id"), str):
+            continue
+        reconciled_id = med["reconciled_record_id"]
+        medication_by_id[reconciled_id] = med
+        source_record_ids = med.get("source_record_ids", [])
+        if isinstance(source_record_ids, list):
+            for source_record_id in source_record_ids:
+                if isinstance(source_record_id, str):
+                    source_record_to_reconciled_id[source_record_id] = reconciled_id
 
     evidence_by_id: dict[str, Mapping[str, Any]] = {}
     for item in evidence_records or []:
@@ -133,7 +141,11 @@ def generate_clinical_recommendations(
         discrepancy_id = discrepancy.get("discrepancy_id")
         medication_name = discrepancy.get("medication_name") or "ไม่ระบุชื่อยา"
         discrepancy_type = discrepancy.get("discrepancy_type", "other")
-        med_refs = [_medication_ref(medication_name, discrepancy.get("generic_name"), discrepancy.get("medication_record_id"))]
+        source_record_id = discrepancy.get("medication_record_id")
+        reconciled_record_id = source_record_to_reconciled_id.get(source_record_id) if isinstance(source_record_id, str) else None
+        if isinstance(source_record_id, str) and reconciled_record_id is None:
+            missing.append(f"Discrepancy {discrepancy_id or 'without ID'} references source record {source_record_id}, which is not linked to a reconciled medication record.")
+        med_refs = [_medication_ref(medication_name, discrepancy.get("generic_name"), reconciled_record_id)]
         add_recommendation(
             problem=f"พบความแตกต่างของรายการยา {medication_name} ({discrepancy_type})",
             intervention=(
