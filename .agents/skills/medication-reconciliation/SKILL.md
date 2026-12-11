@@ -222,3 +222,16 @@ Before completing medication reconciliation:
 ## 8. Next Workflow
 
 Send identified medication discrepancies and supporting medication records to the Discrepancy Assessment Skill for further clinical evaluation and prioritization.
+
+
+## 9. Implementation Handoff Requirements
+
+The Stage 4 implementation accepts an explicit `care_stage_by_source_id` mapping from the workflow input. Valid values are `pre_admission`, `during_admission`, `discharge`, `outpatient`, `transfer`, `other`, and `unknown`.
+
+Do not infer a care stage from a generic source type such as `prescription` or `medication_list`. If no mapping is supplied, retain `unknown` and create a clarification issue.
+
+Compare records only when medication identity can be linked using a supplied generic name or an exact normalized medication name. Similar-looking names must not be merged. Differences in dose, strength, dosage form, route, frequency, and duration are recorded as changes; missing or absent records do not by themselves prove that a medication was intentionally discontinued.
+
+Every detected change remains `unclear` unless supporting documentation establishes intentionality. Clinical rationale is not invented. All records remain flagged for review until a pharmacist or prescriber verifies the findings.
+
+The current implementation performs deterministic comparison only. It does not connect to an external medication database, determine therapeutic equivalence, or modify medication orders.
