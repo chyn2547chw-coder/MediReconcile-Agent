@@ -170,6 +170,10 @@ def run_pipeline(
         from .drug_interaction_assessment import drug_interaction_assessment_handler
 
         configured_handlers["stage_06"] = drug_interaction_assessment_handler
+    if "stage_07" not in configured_handlers:
+        from .clinical_risk_assessment import clinical_risk_assessment_handler
+
+        configured_handlers["stage_07"] = clinical_risk_assessment_handler
     if "stage_03" not in configured_handlers:
         from .medication_standardization import medication_standardization_handler
 
