@@ -9,9 +9,7 @@
     "sex": "unknown",
     "weight_kg": null,
     "allergies": [],
-    "medical_conditions": [
-      "Synthetic example condition; not a clinical assertion"
-    ]
+    "medical_conditions": []
   },
   "encounter_data": {
     "encounter_type": "outpatient",
@@ -95,9 +93,6 @@
   },
   "patient_context": {
     "age_years": 55,
-    "allergies": [],
-    "medical_conditions": [
-      "Synthetic example condition; not a clinical assertion"
-    ]
+    "allergies": []
   }
 }
