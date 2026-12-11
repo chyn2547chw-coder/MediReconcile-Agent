@@ -184,17 +184,13 @@ def reconcile_medication_data(
         baseline = pre or during or discharge or next(iter(items))
         medication_name = baseline[0].get("medication_name") or identity
         changes = []
-        if pre and during:
-            changes.extend(_changes(pre[0], during[0]))
+        if pre or during:
+            changes.extend(_changes(pre[0] if pre else None, during[0] if during else None))
+        if during or discharge:
+            changes.extend(_changes(during[0] if during else None, discharge[0] if discharge else None))
+        if not pre and not during and discharge:
+            changes.extend(_changes(None, discharge[0]))
         elif pre and not during and discharge:
-            changes.extend(_changes(pre[0], None))
-        if during and discharge:
-            changes.extend(_changes(during[0], discharge[0]))
-        elif pre and not discharge and during:
-            changes.extend(_changes(during[0], None))
-        if not pre and during:
-            changes.extend(_changes(None, during[0]))
-        elif not pre and not during and discharge:
             changes.extend(_changes(None, discharge[0]))
 
         # Add source IDs to change records conservatively.
