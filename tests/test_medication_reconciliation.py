@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import unittest
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
 
 from src.medireconcile.medication_reconciliation import (
     medication_reconciliation_handler,
@@ -66,6 +70,27 @@ class MedicationReconciliationTests(unittest.TestCase):
         result = reconcile_medication_data(data)
         self.assertEqual(result["reconciled_medications"], [])
         self.assertEqual(result["overall_status"], "needs_review")
+
+    def test_output_satisfies_reconciliation_schema(self):
+        schema_path = Path(__file__).resolve().parents[1] / ".agents" / "schemas" / "reconciliation.schema.json"
+        with schema_path.open(encoding="utf-8") as stream:
+            schema = json.load(stream)
+        result = reconcile_medication_data(
+            payload(),
+            care_stage_by_source_id={"S-1": "pre_admission", "S-2": "during_admission", "S-3": "discharge"},
+        )
+        errors = list(Draft202012Validator(schema).iter_errors(result))
+        self.assertEqual(errors, [])
+
+    def test_empty_result_satisfies_schema_without_fabricating_sources(self):
+        schema_path = Path(__file__).resolve().parents[1] / ".agents" / "schemas" / "reconciliation.schema.json"
+        with schema_path.open(encoding="utf-8") as stream:
+            schema = json.load(stream)
+        data = payload()
+        data["medication_records"] = []
+        result = reconcile_medication_data(data)
+        self.assertEqual(result["source_records"], [])
+        self.assertEqual(list(Draft202012Validator(schema).iter_errors(result)), [])
 
     def test_handler_requires_stage_three_output(self):
         result = medication_reconciliation_handler({"input": {}, "outputs": {}})
